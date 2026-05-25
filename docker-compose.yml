@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgis/postgis:17-3.5-alpine
+    container_name: mechanic-postgres
+    restart: unless-stopped
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: mechanic
+      POSTGRES_USER: mechanic
+      POSTGRES_PASSWORD: mechanic
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: mechanic-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
